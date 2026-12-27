@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4c81">
+<meta name="robots" content="noindex">
+<title>Reportes Convertipap</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<style>
+html,body{margin:0;height:100%;background:#0f4c81;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0}
+iframe.listo{opacity:1;background:#fff}
+#carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:18px Arial,sans-serif;text-align:center;padding:24px}
+#carga img{width:96px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div id="carga"><img src="icono-192.png" alt=""><span id="msg">Cargando reportes…</span></div>
+<iframe id="app" title="Portal de reportes" allow="fullscreen; clipboard-write"></iframe>
+<script>
+// Si cambia la implementación de Apps Script, reemplaza solo esta URL
+const URL_APP = "https://script.google.com/macros/s/AKfycbxYDRrJYVJS9Q-HtJP1jlHD8DuaTp8uaHAz5QqS4s7pAv3t4NlORdNBcBcous7NGCMndQ/exec?vista=menu";
+const f = document.getElementById("app"), m = document.getElementById("msg");
+function abrir(){
+  if(!navigator.onLine){ m.textContent = "Sin conexión a internet"; return; }
+  m.textContent = "Cargando reportes…";
+  f.onload = () => f.classList.add("listo");
+  f.src = URL_APP;
+}
+window.addEventListener("online", () => { if(!f.classList.contains("listo")) abrir(); });
+abrir();
+</script>
+</body>
+</html>
